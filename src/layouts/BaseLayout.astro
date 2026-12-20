@@ -20,6 +20,7 @@ const imageUrl = new URL(image, Astro.site).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060914" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -30,50 +31,12 @@ const imageUrl = new URL(image, Astro.site).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      (() => {
-        try {
-          if (localStorage.getItem('monkiato-theme') === 'dark') {
-            document.documentElement.classList.add('theme-dark');
-          }
-        } catch {
-          // no-op
-        }
-      })();
-    </script>
   </head>
   <body>
-    <div class="shell">
-      <TopNav active={active} />
-    </div>
+    <TopNav active={active} />
     <main>
       <slot />
     </main>
     <Footer />
-    <script is:inline>
-      (() => {
-        const key = 'monkiato-theme';
-        const root = document.documentElement;
-        const buttons = document.querySelectorAll('[data-theme-toggle]');
-
-        const updateAria = () => {
-          const dark = root.classList.contains('theme-dark');
-          buttons.forEach((b) => b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'));
-        };
-
-        buttons.forEach((button) => {
-          button.addEventListener('click', () => {
-            const dark = root.classList.toggle('theme-dark');
-            try {
-              localStorage.setItem(key, dark ? 'dark' : 'light');
-            } catch {
-              // no-op
-            }
-            updateAria();
-          });
-        });
-        updateAria();
-      })();
-    </script>
   </body>
 </html>

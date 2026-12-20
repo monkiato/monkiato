@@ -23,7 +23,7 @@ One-time setup:
 
 ## Structure
 
-- `src/pages/` – `index` (Letalis-first home), `letalis`, `about`
-- `src/layouts/BaseLayout.astro` – head/meta, nav, footer, light/dark toggle
-- `src/styles/global.css` – all styles. Brand blue for the site, Letalis' own green palette for the game sections
+- `src/pages/` – `index` (home: Letalis hero + game library), `letalis`, `about`
+- `src/layouts/BaseLayout.astro` – head/meta, nav, footer
+- `src/styles/global.css` – all styles. Dark, retro-arcade look: pixel display font (Pixelify Sans), CRT scanlines, notched panels. monkiato blue for the UI, Letalis' own green palette for the game art
 - `public/images/` – logos and Letalis art. The monkiato logos must not be modified

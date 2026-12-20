@@ -6,16 +6,19 @@ const steamUrl = 'https://store.steampowered.com/app/2396200/Letalis';
 
 const highlights = [
   {
+    tag: 'Roster',
     title: 'Build Your Roster',
     description:
       'Recruit from more than 1,000 unique Letalis, catch wild beasts, and fuse Letalis into powerful new variants. Shape each fighter with their own style and equipment.'
   },
   {
+    tag: 'Battle',
     title: 'Fight for Glory or Death',
     description:
       'Lead a five-fighter roster into tactical 3v3 battles. Match fighting styles and weapons to your opponents, and take care: fallen fighters may be lost for good.'
   },
   {
+    tag: 'World',
     title: 'Explore Your Way',
     description:
       'Follow a non-linear path through towns, Coliseums and hidden dungeons. Find side quests, rare recruits, secrets and legendary treasures along the way.'
@@ -30,14 +33,14 @@ const highlights = [
 >
   <section class="hero" aria-labelledby="letalis-title">
     <div class="shell hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Available now · Released July 16, 2026</p>
+      <div>
+        <p class="tag">Out now · Released July 16, 2026</p>
         <h1 id="letalis-title">Letalis</h1>
         <p class="hero-lead">
           A retro-inspired, turn-based RPG about building a gladiator team, exploring a world full of secrets,
           and fighting for “Glory or Death.”
         </p>
-        <div class="hero-actions">
+        <div class="actions">
           <a class="btn btn-primary" href={steamUrl} target="_blank" rel="noreferrer">
             <SteamIcon />
             <span>Buy on Steam</span>
@@ -46,15 +49,21 @@ const highlights = [
         </div>
       </div>
 
-      <figure class="hero-poster">
-        <img class="pixel" src="/images/LOGO_ALTA.png" alt="Letalis logo with eagles, swords and a shield" width="1272" height="720" />
+      <figure class="screen">
+        <div class="screen-inner">
+          <img class="pixel" src="/images/LOGO_ALTA.png" alt="Letalis logo with eagles, swords and a shield" width="1272" height="720" />
+        </div>
+        <figcaption class="screen-bar">
+          <span>Letalis</span>
+          <b>Turn-based gladiator RPG</b>
+        </figcaption>
       </figure>
     </div>
   </section>
 
   <section class="section">
     <div class="shell">
-      <p class="section-label">Glory or Death</p>
+      <p class="tag">Glory or Death</p>
       <h2>Fearless warriors forged for the arena.</h2>
       <p>
         Recruit and fuse more than 1,000 unique Letalis. Build a team around their fighting styles and
@@ -70,10 +79,10 @@ const highlights = [
         continent.
       </p>
 
-      <div class="features">
+      <div class="grid-3">
         {highlights.map((item, index) => (
-          <article class="feature">
-            <span class="feature-num">0{index + 1}</span>
+          <article class="panel">
+            <span class="quest-num">0{index + 1} / {item.tag}</span>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
           </article>
@@ -82,19 +91,19 @@ const highlights = [
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="band section">
     <div class="shell split">
-      <figure class="split-art">
-        <img class="pixel" src="/images/letalis_bosses.png" alt="Pixel art of the Caesars who rule the Coliseums" width="291" height="514" loading="lazy" />
-      </figure>
       <div>
-        <p class="section-label">Adventure &amp; Challenges</p>
-        <h2>Find your own way across a continent of secrets and challenges.</h2>
+        <p class="tag tag-green">Adventure &amp; Challenges</p>
+        <h2>Find your own way across a continent of secrets.</h2>
         <p>
           Search hidden dungeons, take on side quests, and challenge the Caesars who guard the Coliseums.
           Exploration is rewarded with rare Letalis, secrets, and legendary gear.
         </p>
       </div>
+      <figure class="art-frame art-narrow">
+        <img class="pixel" src="/images/Library_Capsule.png" alt="Letalis capsule art: a gladiator facing a lion in the arena" width="600" height="900" loading="lazy" />
+      </figure>
     </div>
   </section>
 
@@ -102,13 +111,13 @@ const highlights = [
     <div class="shell">
       <h2 id="letalis-cta">Step into the arena.</h2>
       <p>Letalis is available now on Steam.</p>
-      <div class="cta-actions">
-        <a class="btn btn-light" href={steamUrl} target="_blank" rel="noreferrer">
+      <div class="actions">
+        <a class="btn btn-primary" href={steamUrl} target="_blank" rel="noreferrer">
           <SteamIcon />
           <span>Buy on Steam</span>
         </a>
-        <a class="btn btn-outline-light" href="https://steamcommunity.com/app/2396200/reviews/" target="_blank" rel="noreferrer">Player reviews</a>
-        <a class="btn btn-outline-light" href="https://letalis.monkiato.com" target="_blank" rel="noreferrer">Dev blog</a>
+        <a class="btn btn-ghost" href="https://steamcommunity.com/app/2396200/reviews/" target="_blank" rel="noreferrer">Player reviews</a>
+        <a class="btn btn-ghost" href="https://letalis.monkiato.com" target="_blank" rel="noreferrer">Dev blog</a>
       </div>
     </div>
   </section>
