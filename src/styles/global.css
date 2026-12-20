@@ -362,6 +362,40 @@ img {
   height: auto;
 }
 
+/* handheld console body around the game screen */
+.screen.screen-handheld {
+  padding: 18px 18px 12px;
+  background: #c9ccc0;
+  border: 0;
+  border-radius: 16px 16px 60px 16px;
+  clip-path: none;
+  box-shadow: inset 0 -6px 0 #a3a699, inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.screen.screen-handheld .screen-inner {
+  padding: 14px;
+  background: #4a4e5c;
+  border-radius: 10px 10px 30px 10px;
+}
+
+.screen.screen-handheld .screen-inner img {
+  border: 2px solid #1f2230;
+  background: var(--gb-0);
+}
+
+.screen.screen-handheld .screen-inner::after {
+  inset: 14px;
+}
+
+.screen.screen-handheld .screen-bar {
+  margin-top: 12px;
+  color: #3d4156;
+}
+
+.screen.screen-handheld .screen-bar b {
+  color: #2b63c9;
+}
+
 /* stronger scanlines + vignette on the screen only */
 .screen-inner::after {
   content: '';
