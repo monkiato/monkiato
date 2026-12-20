@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import TopNav from '../components/TopNav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: 'home' | 'letalis' | 'about';
+  image?: string;
+}
+
+const { title, description, active = 'home', image = '/images/Main_Capsule.png' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="monkiato" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (() => {
+        try {
+          if (localStorage.getItem('monkiato-theme') === 'dark') {
+            document.documentElement.classList.add('theme-dark');
+          }
+        } catch {
+          // no-op
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="shell">
+      <TopNav active={active} />
+    </div>
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      (() => {
+        const key = 'monkiato-theme';
+        const root = document.documentElement;
+        const buttons = document.querySelectorAll('[data-theme-toggle]');
+
+        const updateAria = () => {
+          const dark = root.classList.contains('theme-dark');
+          buttons.forEach((b) => b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'));
+        };
+
+        buttons.forEach((button) => {
+          button.addEventListener('click', () => {
+            const dark = root.classList.toggle('theme-dark');
+            try {
+              localStorage.setItem(key, dark ? 'dark' : 'light');
+            } catch {
+              // no-op
+            }
+            updateAria();
+          });
+        });
+        updateAria();
+      })();
+    </script>
+  </body>
+</html>

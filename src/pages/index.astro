@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SteamIcon from '../components/SteamIcon.astro';
+
+const steamUrl = 'https://store.steampowered.com/app/2396200/Letalis';
+
+const facts = [
+  { value: '1,000+', label: 'Letalis to recruit and fuse' },
+  { value: '3v3', label: 'tactical turn-based battles' },
+  { value: '5', label: 'fighters in your roster' },
+  { value: 'Non-linear', label: 'world to explore' }
+];
+
+const features = [
+  {
+    title: 'Build Your Roster',
+    description:
+      'Recruit from more than 1,000 unique Letalis, catch wild beasts, and fuse Letalis into powerful new variants. Shape each fighter with their own style and equipment.'
+  },
+  {
+    title: 'Fight for Glory or Death',
+    description:
+      'Lead a five-fighter roster into tactical 3v3 battles. Match fighting styles and weapons to your opponents, and take care: fallen fighters may be lost for good.'
+  },
+  {
+    title: 'Explore Your Way',
+    description:
+      'Follow a non-linear path through towns, Coliseums and hidden dungeons. Find side quests, rare recruits, secrets and legendary treasures along the way.'
+  }
+];
+---
+
+<BaseLayout
+  title="Letalis | A Gladiator RPG by monkiato"
+  description="Recruit and fuse over 1,000 Letalis, build a gladiator team, and explore a non-linear world in this turn-based RPG. Out now on Steam."
+  active="home"
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Out now on Steam</p>
+        <h1 id="hero-title">Recruit. Fuse. <span>Fight for Glory or Death.</span></h1>
+        <p class="hero-lead">
+          Letalis is a retro-inspired, turn-based gladiator RPG. Build your roster, explore a world without a
+          set path, and take on the Caesars of the Coliseums.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={steamUrl} target="_blank" rel="noreferrer">
+            <SteamIcon />
+            <span>Buy on Steam</span>
+          </a>
+          <a class="btn btn-ghost" href="/letalis">Explore the game</a>
+        </div>
+      </div>
+
+      <figure class="hero-poster">
+        <img class="pixel" src="/images/Library_Capsule.png" alt="Letalis key art: a gladiator facing a lion in the arena" width="600" height="900" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Letalis at a glance">
+    <ul class="shell facts-list">
+      {facts.map((fact) => (
+        <li>
+          <strong>{fact.value}</strong>
+          <span>{fact.label}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <p class="section-label">The game</p>
+      <h2>Every fighter's survival matters.</h2>
+      <p>
+        Meet the Letalis, fearless warriors forged for the arena. As their Manager, recruit fighters, build
+        your roster, and challenge the Caesars who rule the Coliseums.
+      </p>
+
+      <div class="features">
+        {features.map((feature, index) => (
+          <article class="feature">
+            <span class="feature-num">0{index + 1}</span>
+            <h3>{feature.title}</h3>
+            <p>{feature.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="shell">
+      <figure class="squad">
+        <img class="pixel" src="/images/Main_Capsule.png" alt="Letalis logo above four armored gladiators" width="1232" height="706" loading="lazy" />
+      </figure>
+      <p class="squad-caption section-label">Your roster</p>
+      <h2>Find your own way across a continent of secrets and challenges.</h2>
+      <p>
+        Search hidden dungeons, take on side quests, and challenge the Caesars who guard the Coliseums.
+        Exploration is rewarded with rare Letalis, secrets, and legendary gear.
+      </p>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="shell">
+      <h2 id="cta-title">Ready to claim the title of Caesar?</h2>
+      <p>Letalis is available now on Steam. Read what players think, or follow development on the blog.</p>
+      <div class="cta-actions">
+        <a class="btn btn-light" href={steamUrl} target="_blank" rel="noreferrer">
+          <SteamIcon />
+          <span>Buy on Steam</span>
+        </a>
+        <a class="btn btn-outline-light" href="https://steamcommunity.com/app/2396200/reviews/" target="_blank" rel="noreferrer">Player reviews</a>
+        <a class="btn btn-outline-light" href="https://letalis.monkiato.com" target="_blank" rel="noreferrer">Dev blog</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

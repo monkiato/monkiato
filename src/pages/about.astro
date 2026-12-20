@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About | monkiato"
+  description="Learn about monkiato, an independent software and game development studio currently building Letalis."
+  active="about"
+>
+  <div class="shell">
+    <header class="page-hero">
+      <p class="section-label">Studio</p>
+      <h1>Software craftsmanship with a game-development soul.</h1>
+      <p class="lead">
+        Monkiato is an independent software and game studio building practical products and original play
+        experiences.
+      </p>
+    </header>
+
+    <section class="cards" aria-label="About monkiato details">
+      <article class="card">
+        <h2>Who We Are</h2>
+        <p>
+          We are a small independent team focused on quality-first software and games with strong design
+          clarity.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Current Focus</h2>
+        <p>
+          Our main project is <strong>Letalis</strong>, a retro-inspired non-linear RPG designed for high
+          replayability.
+        </p>
+        <a href="/letalis">Explore Letalis</a>
+      </article>
+
+      <article class="card">
+        <h2>Development Updates</h2>
+        <p>Follow progress notes, behind-the-scenes updates, and milestones from ongoing development.</p>
+        <a href="https://letalis.monkiato.com" target="_blank" rel="noreferrer">Visit Letalis blog</a>
+      </article>
+    </section>
+  </div>
+</BaseLayout>

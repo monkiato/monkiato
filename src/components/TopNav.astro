@@ -1,0 +1,28 @@
+---
+interface Props {
+  active?: 'home' | 'letalis' | 'about';
+}
+
+const { active = 'home' } = Astro.props;
+---
+
+<nav class="top-nav" aria-label="Primary navigation">
+  <a class="top-nav-brand" href="/" aria-label="monkiato home">
+    <img class="top-nav-logo-light" src="/images/monkiato_logo_blue.png" alt="monkiato" />
+    <img class="top-nav-logo-dark" src="/images/monkiato_logo_white.svg" alt="monkiato" />
+  </a>
+  <div class="top-nav-links">
+    <a href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+    <a href="/letalis" aria-current={active === 'letalis' ? 'page' : undefined}>Letalis</a>
+    <a href="/about" aria-current={active === 'about' ? 'page' : undefined}>About</a>
+    <button class="top-nav-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" role="img" focusable="false">
+        <path d="M20 14.4A8.6 8.6 0 1 1 9.6 4a7.1 7.1 0 0 0 10.4 10.4Z" />
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" role="img" focusable="false">
+        <circle cx="12" cy="12" r="3.8" />
+        <path d="M12 2.4v2.4M12 19.2v2.4M21.6 12h-2.4M4.8 12H2.4M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7M18.8 18.8l-1.7-1.7M6.9 6.9 5.2 5.2" />
+      </svg>
+    </button>
+  </div>
+</nav>
