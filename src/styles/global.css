@@ -628,6 +628,7 @@ img {
 }
 
 .about-grid {
+  grid-template-columns: repeat(2, 1fr);
   margin-top: 0;
   padding: 2rem 0 clamp(3rem, 7vw, 5rem);
 }
