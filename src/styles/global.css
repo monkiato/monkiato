@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&display=swap');
 
 :root {
-  color-scheme: dark;
   --shell-width: min(1120px, 92vw);
 
   /* monkiato brand */
@@ -9,13 +8,14 @@
   --brand-blue-deep: #14367a;
   --brand-blue-glow: #5b94ff;
 
-  /* UI surfaces: near-black navy */
-  --bg: #060914;
-  --bg-2: #0a1022;
-  --panel: #0d1530;
-  --line: #1c2c5c;
-  --text: #e8eeff;
-  --muted: #98a8cf;
+  /* UI surfaces: light (the game banner below re-scopes these to dark) */
+  --bg: #f5f7fc;
+  --bg-2: #e9effb;
+  --panel: #ffffff;
+  --line: #c4d1ea;
+  --text: #0e1423;
+  --muted: #4d5f83;
+  --accent: var(--brand-blue);
 
   /* Letalis palette (from the game art) */
   --gb-0: #081820;
@@ -52,21 +52,9 @@ body {
   display: flex;
   flex-direction: column;
   color: var(--text);
-  background:
-    radial-gradient(900px 500px at 85% -5%, rgba(43, 99, 201, 0.22), transparent 70%),
-    var(--bg);
+  background: var(--bg);
   font-family: var(--font-body);
   line-height: 1.6;
-}
-
-/* faint CRT scanlines over the whole page */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.07) 0, rgba(0, 0, 0, 0.07) 1px, transparent 1px, transparent 3px);
 }
 
 main {
@@ -102,7 +90,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--brand-blue-glow);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -121,7 +109,7 @@ img {
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: 0.12em;
-  color: var(--brand-blue-glow);
+  color: var(--accent);
 }
 
 .tag::before {
@@ -148,7 +136,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(6, 9, 20, 0.88);
+  background: rgba(245, 247, 252, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 2px solid var(--line);
 }
@@ -191,7 +179,7 @@ img {
 
 .top-nav-links a[aria-current='page']::before {
   content: '▶ ';
-  color: var(--brand-blue-glow);
+  color: var(--accent);
 }
 
 /* ---------- Buttons ---------- */
@@ -228,13 +216,13 @@ img {
 }
 
 .btn-ghost {
-  background: var(--line);
-  color: var(--text);
-  box-shadow: inset 0 -5px 0 #101b3d;
+  background: #dbe5f8;
+  color: var(--brand-blue-deep);
+  box-shadow: inset 0 -5px 0 #b9c9ea;
 }
 
 .btn-ghost:hover {
-  background: #26397a;
+  background: #cfdcf5;
 }
 
 .steam-icon {
@@ -271,16 +259,47 @@ img {
   clip-path: var(--notched);
 }
 
+.panel-green { border-width: 4px; }
+
 .panel-green {
+  --text: #e0f8d0;
+  --muted: #b8d8a8;
   background: var(--gb-0);
   border-color: var(--gb-1);
+  color: var(--text);
 }
 
 /* ---------- Hero ---------- */
 
 .hero {
+  --bg: #060914;
+  --bg-2: #0a1022;
+  --panel: #0d1530;
+  --line: #1c2c5c;
+  --text: #e8eeff;
+  --muted: #98a8cf;
+  --accent: var(--brand-blue-glow);
   position: relative;
+  overflow: hidden;
   padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 7vw, 5.5rem);
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(43, 99, 201, 0.28), transparent 70%),
+    var(--bg);
+}
+
+/* faint CRT scanlines, banner only */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 3px);
+}
+
+.hero > .shell {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-inner {
@@ -310,6 +329,16 @@ img {
   margin: 0 0 2rem;
   font-size: 1.1rem;
   color: var(--muted);
+}
+
+.hero .btn-ghost {
+  background: var(--line);
+  color: var(--text);
+  box-shadow: inset 0 -5px 0 #101b3d;
+}
+
+.hero .btn-ghost:hover {
+  background: #26397a;
 }
 
 /* the game "screen" */
@@ -390,7 +419,7 @@ img {
   font-weight: 600;
   font-size: clamp(1.7rem, 3.4vw, 2.4rem);
   line-height: 1.1;
-  color: var(--gb-2);
+  color: var(--gb-1);
 }
 
 .hud-list span {
@@ -433,7 +462,7 @@ img {
   font-weight: 600;
   font-size: 0.9rem;
   letter-spacing: 0.14em;
-  color: var(--brand-blue-glow);
+  color: var(--accent);
 }
 
 .panel h3 {
@@ -541,12 +570,13 @@ img {
   font-weight: 600;
   font-size: 3rem;
   line-height: 1;
-  color: var(--line);
+  color: #b4c3e3;
 }
 
 /* ---------- Closing call to action ---------- */
 
 .cta {
+  color: #fff;
   text-align: center;
   padding: clamp(3.5rem, 8vw, 6rem) 0;
   background:
@@ -602,7 +632,7 @@ img {
   font-weight: 600;
   font-size: clamp(2.3rem, 5.5vw, 4rem);
   line-height: 1;
-  text-shadow: 3px 3px 0 var(--brand-blue-deep);
+  text-shadow: 3px 3px 0 #c4d6f7;
   letter-spacing: 0.03em;
 }
 
@@ -625,7 +655,7 @@ img {
   font-weight: 600;
   font-size: 1.05rem;
   letter-spacing: 0.08em;
-  color: var(--brand-blue-glow);
+  color: var(--accent);
 }
 
 .panel a:not(.btn)::after {
@@ -714,7 +744,7 @@ img {
   }
 
   .top-nav-links a[aria-current='page'] {
-    color: var(--brand-blue-glow);
+    color: var(--accent);
   }
 
   .btn {
