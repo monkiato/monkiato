@@ -1,51 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SteamIcon from '../components/SteamIcon.astro';
-
-const steamUrl = 'https://store.steampowered.com/app/2396200/Letalis';
-
-const stats = [
-  { value: '1,000+', label: 'Letalis to recruit and fuse' },
-  { value: '3v3', label: 'tactical turn-based battles' },
-  { value: '5', label: 'fighters in your roster' },
-  { value: 'Open', label: 'non-linear world to explore' }
-];
-
-const features = [
-  {
-    tag: 'Roster',
-    title: 'Build Your Roster',
-    description:
-      'Recruit from more than 1,000 unique Letalis, catch wild beasts, and fuse Letalis into powerful new variants. Shape each fighter with their own style and equipment.'
-  },
-  {
-    tag: 'Battle',
-    title: 'Fight for Glory or Death',
-    description:
-      'Lead a five-fighter roster into tactical 3v3 battles. Match fighting styles and weapons to your opponents, and take care: fallen fighters may be lost for good.'
-  },
-  {
-    tag: 'World',
-    title: 'Explore Your Way',
-    description:
-      'Follow a non-linear path through towns, Coliseums and hidden dungeons. Find side quests, rare recruits, secrets and legendary treasures along the way.'
-  }
-];
+import { steamUrl, reviewsUrl, stats, features } from '../data/letalis';
 ---
 
 <BaseLayout
   title="monkiato | Retro-style games. Now playing: Letalis"
-  description="monkiato is an independent game studio. Our first release, Letalis, is a retro-inspired turn-based gladiator RPG, out now on Steam."
+  description="monkiato makes retro-style games. Letalis: recruit over 1,000 Letalis, conquer the Coliseums and explore a non-linear world packed with secrets. Out now on Steam."
   active="home"
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="shell hero-inner">
       <div>
         <p class="tag">Now playing <span class="blink">_</span></p>
-        <h1 id="hero-title">Recruit. Fuse. <span>Glory or Death.</span></h1>
+        <h1 id="hero-title">Glory or <span>Death!</span></h1>
         <p class="hero-lead">
-          Letalis is a retro-inspired, turn-based gladiator RPG. Build your roster, explore a world without a
-          set path, and take on the Caesars of the Coliseums. Out now on Steam.
+          Recruit over 1,000 Letalis, fuse them into powerful new variants and conquer the Coliseums in a
+          retro turn-based gladiator RPG. Out now on Steam.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href={steamUrl} target="_blank" rel="noreferrer">
@@ -80,8 +51,8 @@ const features = [
       <p class="tag">The game</p>
       <h2>Every fighter's survival matters.</h2>
       <p>
-        Meet the Letalis, fearless warriors forged for the arena. As their Manager, recruit fighters, build
-        your roster, and challenge the Caesars who rule the Coliseums.
+        Meet the Letalis, fearless warriors forged for the arena, where every battle is fought for “Glory or
+        Death!” As their Manager, lead your fighters to greatness and claim the title of Caesar.
       </p>
 
       <div class="grid-3">
@@ -105,8 +76,9 @@ const features = [
         <p class="tag tag-green">Adventure</p>
         <h2>Explore the world of Letalis.</h2>
         <p>
-          Search hidden dungeons, take on side quests, and challenge the Caesars who guard the Coliseums.
-          Exploration is rewarded with rare Letalis, secrets, and legendary gear.
+          Search hidden dungeons, solve puzzles, take on side quests and challenge the Caesars who guard the
+          Coliseums. Exploration is rewarded with rare recruits, secrets and legendary treasures, and when the
+          story ends there is still plenty to find.
         </p>
       </div>
     </div>
@@ -123,7 +95,7 @@ const features = [
           <div>
             <span class="game-status">Out now</span>
             <h3>Letalis</h3>
-            <p>Retro-inspired turn-based gladiator RPG.</p>
+            <p>Retro turn-based monster-collecting gladiator RPG.</p>
             <a class="btn btn-primary" href="/letalis">View game</a>
           </div>
         </article>
@@ -140,14 +112,14 @@ const features = [
 
   <section class="cta" aria-labelledby="cta-title">
     <div class="shell">
-      <h2 id="cta-title">Ready to claim the title of Caesar?</h2>
+      <h2 id="cta-title">Step into the arena.</h2>
       <p>Letalis is available now on Steam. See what players are saying in the reviews.</p>
       <div class="actions">
         <a class="btn btn-primary" href={steamUrl} target="_blank" rel="noreferrer">
           <SteamIcon />
           <span>View on Steam</span>
         </a>
-        <a class="btn btn-ghost" href="https://steamcommunity.com/app/2396200/reviews/" target="_blank" rel="noreferrer">Player reviews</a>
+        <a class="btn btn-ghost" href={reviewsUrl} target="_blank" rel="noreferrer">Player reviews</a>
       </div>
     </div>
   </section>
